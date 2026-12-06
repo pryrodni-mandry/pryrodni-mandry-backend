@@ -13,6 +13,7 @@ import authRouter from './routes/authRouters.js';
 import categoriesRouter from './routes/categoriesRouters.js';
 import storiesRouter from './routes/storiesRouters.js';
 import userRouter from './routes/usersRouters.js';
+import { connectToMongoDB } from './db/connectToMongoDB.js';
 
 const app = express();
 const PORT = process.env.PORT ?? 3030;
@@ -44,6 +45,11 @@ app.use(notFoundHandler);
 app.use(errors());
 app.use(errorHandler);
 
-app.listen(PORT, () => {
-  pinoLogger.info(`Server is running on port ${PORT}`);
-});
+try {
+  await connectToMongoDB();
+  app.listen(PORT, () => {
+    pinoLogger.info(`Server is running on port ${PORT}`);
+  });
+} catch {
+  process.exit(1);
+}
