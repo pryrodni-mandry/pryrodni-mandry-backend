@@ -19,6 +19,6 @@ const favoriteSchema = new Schema(
   },
 );
 
-favoriteSchema.index({ userId: 1, recipeId: 1 }, { unique: true });
+favoriteSchema.index({ userId: 1, articleId: 1 }, { unique: true });
 
 export const Favorite = model('Favorites', favoriteSchema);
