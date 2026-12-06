@@ -21,4 +21,4 @@ const favoriteSchema = new Schema(
 
 favoriteSchema.index({ userId: 1, articleId: 1 }, { unique: true });
 
-export const Favorite = model('Favorites', favoriteSchema);
+export const Favorite = model('Favorite', favoriteSchema);
