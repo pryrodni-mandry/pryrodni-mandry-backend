@@ -8,6 +8,11 @@ import { logger } from './middlewares/logger.js';
 import { notFoundHandler } from './middlewares/notFoundHandler.js';
 import { errorHandler } from './middlewares/errorHandler.js';
 import { errors } from 'celebrate';
+import { API_PREFIX } from './constants/api.js';
+import authRouter from './routes/authRouters.js';
+import categoriesRouter from './routes/categoriesRouters.js';
+import storiesRouter from './routes/storiesRouters.js';
+import userRouter from './routes/usersRouters.js';
 
 const app = express();
 const PORT = process.env.PORT ?? 3030;
@@ -29,6 +34,11 @@ app.use(
 );
 
 app.use(cookieParser());
+
+app.use(`${API_PREFIX}/auth`, authRouter);
+app.use(`${API_PREFIX}/categories`, categoriesRouter);
+app.use(`${API_PREFIX}/stories`, storiesRouter);
+app.use(`${API_PREFIX}/users`, userRouter);
 
 app.use(notFoundHandler);
 app.use(errors());

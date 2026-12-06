@@ -1,5 +1,5 @@
 import { HttpError } from 'http-errors';
-import { pinoLogger } from './utils/pino.js';
+import { pinoLogger } from '../utils/pino.js';
 
 export const errorHandler = (err, req, res, next) => {
   pinoLogger.console.error('Error Middleware:', err);
