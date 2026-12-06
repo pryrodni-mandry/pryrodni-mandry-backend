@@ -5,6 +5,9 @@ import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import { pinoLogger } from './utils/pino.js';
 import { logger } from './middlewares/logger.js';
+import { notFoundHandler } from './middlewares/notFoundHandler.js';
+import { errorHandler } from './middlewares/errorHandler.js';
+import { errors } from 'celebrate';
 
 const app = express();
 const PORT = process.env.PORT ?? 3030;
@@ -26,6 +29,10 @@ app.use(
 );
 
 app.use(cookieParser());
+
+app.use(notFoundHandler);
+app.use(errors());
+app.use(errorHandler);
 
 app.listen(PORT, () => {
   pinoLogger.info(`Server is running on port ${PORT}`);
