@@ -1,10 +1,10 @@
 import { Schema, model } from 'mongoose';
 
-const articleSchema = new Schema(
+const storySchema = new Schema(
   {
     img: { type: String },
     title: { type: String, required: true, trim: true },
-    article: { type: String, required: true },
+    story: { type: String, required: true },
     category: {
       type: Schema.Types.ObjectId,
       ref: 'Category',
@@ -28,6 +28,6 @@ const articleSchema = new Schema(
   },
 );
 
-articleSchema.index({ favoritesCount: -1 });
+storySchema.index({ favoritesCount: -1 });
 
-export const Article = model('Article', articleSchema);
+export const Story = model('Story', storySchema);
