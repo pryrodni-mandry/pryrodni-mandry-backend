@@ -7,9 +7,9 @@ const favoriteSchema = new Schema(
       ref: 'User',
       required: true,
     },
-    articleId: {
+    storyId: {
       type: Schema.Types.ObjectId,
-      ref: 'Article',
+      ref: 'Story',
       required: true,
     },
   },
@@ -19,6 +19,6 @@ const favoriteSchema = new Schema(
   },
 );
 
-favoriteSchema.index({ userId: 1, articleId: 1 }, { unique: true });
+favoriteSchema.index({ userId: 1, storyId: 1 }, { unique: true });
 
 export const Favorite = model('Favorite', favoriteSchema);

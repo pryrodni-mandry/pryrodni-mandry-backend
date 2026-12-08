@@ -18,7 +18,10 @@ const storySchema = new Schema(
       required: true,
       index: true,
     },
-    date: { type: String, required: true },
+    date: {
+      type: String,
+      default: () => new Date().toISOString().slice(0, 10),
+    },
     //для сортування по кількості збережених статей у користувачів
     favoritesCount: { type: Number, default: 0 },
   },
