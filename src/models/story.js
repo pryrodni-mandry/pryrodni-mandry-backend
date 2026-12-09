@@ -4,7 +4,7 @@ const storySchema = new Schema(
   {
     img: { type: String },
     title: { type: String, required: true, trim: true },
-    story: { type: String, required: true },
+    article: { type: String, required: true },
     category: {
       type: Schema.Types.ObjectId,
       ref: 'Category',

@@ -1,0 +1,42 @@
+[{
+  "_id": {
+    "$oid": "6966a5cdbc1b90f344c2e0bb"
+  },
+  "category": "Еко-ферми та гастротури"
+},
+{
+  "_id": {
+    "$oid": "6966a5cdbc1b90f344c2e0bc"
+  },
+  "category": "Традиції та культура"
+},
+{
+  "_id": {
+    "$oid": "6966a5cdbc1b90f344c2e0bd"
+  },
+  "category": "Карпати"
+},
+{
+  "_id": {
+    "$oid": "6966a5cdbc1b90f344c2e0be"
+  },
+  "category": "Національні парки"
+},
+{
+  "_id": {
+    "$oid": "6966a5cdbc1b90f344c2e0bf"
+  },
+  "category": "Поділля"
+},
+{
+  "_id": {
+    "$oid": "6966a5cdbc1b90f344c2e0c0"
+  },
+  "category": "Озера та річки"
+},
+{
+  "_id": {
+    "$oid": "6966a5cdbc1b90f344c2e0c1"
+  },
+  "category": "Полісся"
+}]
