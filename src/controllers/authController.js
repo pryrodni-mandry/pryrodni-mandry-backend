@@ -33,7 +33,7 @@ export const loginUser = async (req, res) => {
   const { email, password } = req.body;
 
   // Перевіряємо чи користувач з такою поштою існує
-  const user = await User.findOne({ email });
+  const user = await User.findOne({ email }).select('+password');
   if (!user) {
     throw createHttpError(401, 'Invalid credentials');
   }
