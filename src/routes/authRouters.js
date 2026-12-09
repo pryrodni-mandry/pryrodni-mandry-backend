@@ -5,7 +5,6 @@ import { registerUser } from '../controllers/authController.js';
 
 const router = Router();
 
-// router.get('/', getAllStoriesController);
 router.post('/register', celebrate(registerUserSchema), registerUser);
 
 export default router;
