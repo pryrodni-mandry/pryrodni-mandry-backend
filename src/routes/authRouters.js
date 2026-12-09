@@ -1,6 +1,5 @@
 import { celebrate } from 'celebrate';
 import { Router } from 'express';
-import { celebrate } from 'celebrate';
 import {
   loginUserSchema,
   registerUserSchema,
