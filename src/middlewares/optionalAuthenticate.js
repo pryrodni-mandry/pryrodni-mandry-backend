@@ -1,10 +1,11 @@
 import { Session } from '../models/session.js';
 import { User } from '../models/user.js';
+import { isValidObjectId } from 'mongoose';
 
 export const optionalAuthenticate = async (req, res, next) => {
   const { sessionId, accessToken } = req.cookies;
 
-  if (!sessionId || !accessToken) {
+  if (!sessionId || !accessToken || !isValidObjectId(sessionId)) {
     return next();
   }
 
