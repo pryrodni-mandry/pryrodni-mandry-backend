@@ -3,6 +3,7 @@ import createHttpError from 'http-errors';
 import { User } from '../models/user.js';
 import { createSession, setSessionCookies } from '../services/auth.js';
 import { Session } from '../models/session.js';
+import { isValidObjectId } from 'mongoose';
 
 export const registerUser = async (req, res) => {
   const { name, email, password } = req.body;
@@ -56,7 +57,7 @@ export const loginUser = async (req, res) => {
 export const logoutUser = async (req, res) => {
   const { sessionId } = req.cookies;
 
-  if (sessionId) {
+  if (sessionId && isValidObjectId(sessionId)) {
     await Session.deleteOne({ _id: sessionId });
   }
 
@@ -72,6 +73,10 @@ export const refreshUserSession = async (req, res) => {
 
   if (!sessionId || !refreshToken) {
     throw createHttpError(401, 'Missing session credentials');
+  }
+
+  if (!isValidObjectId(sessionId)) {
+    throw createHttpError(401, 'Invalid session ID');
   }
 
   const session = await Session.findOne({
